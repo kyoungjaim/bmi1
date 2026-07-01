@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<title>BMI 측정기</title>
+
+<style>
+
+body{
+    margin:0;
+    padding:0;
+    font-family:"맑은 고딕";
+    background:#FFF8A6;
+    background-image:linear-gradient(to bottom,#FFF9B1,#FFE66D);
+}
+
+.container{
+    width:700px;
+    margin:40px auto;
+    background:white;
+    border-radius:30px;
+    padding:30px;
+    box-shadow:0px 0px 25px gray;
+}
+
+h1{
+    text-align:center;
+    color:#ff4081;
+    font-size:45px;
+}
+
+.student{
+    text-align:center;
+    font-size:70px;
+}
+
+.inputBox{
+    text-align:center;
+    margin:20px;
+}
+
+input{
+    width:180px;
+    padding:10px;
+    font-size:18px;
+    border-radius:10px;
+    border:2px solid pink;
+}
+
+button{
+    margin-top:20px;
+    padding:15px 40px;
+    font-size:22px;
+    background:#ff66a3;
+    color:white;
+    border:none;
+    border-radius:15px;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#ff3385;
+}
+
+.result{
+    margin-top:30px;
+    padding:20px;
+    background:#fff5f8;
+    border-radius:20px;
+    font-size:20px;
+    line-height:1.8;
+}
+
+.footer{
+    text-align:center;
+    margin-top:30px;
+    font-size:28px;
+    color:#ff1493;
+    font-weight:bold;
+}
+
+.week{
+    background:#F0FFF0;
+    padding:15px;
+    border-radius:15px;
+    margin-top:20px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>🌸 BMI 측정기 🌸</h1>
+
+<div class="student">
+👩🎓🌼
+</div>
+
+<div class="inputBox">
+
+<h2>키(cm)</h2>
+<input type="number" id="height">
+
+<h2>몸무게(kg)</h2>
+<input type="number" id="weight">
+
+<br>
+
+<button onclick="bmi()">BMI 계산하기</button>
+
+</div>
+
+<div class="result" id="result">
+
+BMI를 계산해보세요.
+
+</div>
+
+<div class="footer">
+💖 제작자 : 임 경 자 💖
+</div>
+
+</div>
+
+<script>
+
+function bmi(){
+
+let h=document.getElementById("height").value/100;
+let w=parseFloat(document.getElementById("weight").value);
+
+if(h==0 || w==0){
+alert("키와 몸무게를 입력하세요.");
+return;
+}
+
+let b=w/(h*h);
+
+let state="";
+let advice="";
+
+if(b<18.5){
+
+state="저체중";
+
+advice=`
+<b>👨‍⚕️ 의사의 조언</b><br><br>
+
+현재 BMI는 저체중입니다. 체중이 부족하면 면역력이 떨어지고 쉽게 피로해질 수 있으며 근육량 감소와 빈혈이 생길 가능성이 있습니다.
+앞으로는 하루 세끼를 규칙적으로 먹고 우유, 달걀, 닭가슴살, 두부, 견과류 등을 충분히 섭취하세요.
+하루 7~8시간 수면을 유지하고 무리한 다이어트는 절대 하지 마세요.
+가벼운 근력운동을 시작하여 근육량을 늘리는 것이 중요합니다.
+한 달 동안 체중 변화를 기록하고 필요하면 병원에서 영양 상담을 받아보는 것을 권장합니다.
+
+<br><br>
+
+<b>🍽 1주일 식단</b>
+
+<div class='week'>
+월 : 현미밥, 소고기, 계란, 샐러드<br>
+화 : 닭가슴살, 고구마, 우유<br>
+수 : 생선구이, 된장국<br>
+목 : 두부, 바나나, 견과류<br>
+금 : 불고기, 야채<br>
+토 : 오트밀, 과일<br>
+일 : 삼계탕, 샐러드
+</div>
+
+<b>🏃 운동</b>
+
+<div class='week'>
+매일 30분 걷기<br>
+주3회 근력운동<br>
+스트레칭 15분
+</div>
+
+`;
+
+}
+
+else if(b<23){
+
+state="정상";
+
+advice=`
+<b>👨‍⚕️ 의사의 조언</b><br><br>
+
+현재 BMI는 정상 범위입니다.
+지금의 생활습관을 유지하는 것이 가장 중요합니다.
+하루 30분 이상 걷기와 충분한 수분 섭취를 실천하세요.
+과도한 야식과 당분이 많은 음료는 줄이고 단백질과 채소를 골고루 섭취하면 건강을 오래 유지할 수 있습니다.
+매년 건강검진을 받고 혈압과 혈당도 함께 관리하면 더욱 좋습니다.
+
+<br><br>
+
+<b>🍽 1주일 식단</b>
+
+<div class='week'>
+현미밥, 생선, 닭가슴살, 두부, 샐러드, 과일, 요거트를 번갈아 섭취
+</div>
+
+<b>🏃 운동</b>
+
+<div class='week'>
+매일 40분 걷기<br>
+주3회 근력운동<br>
+주2회 자전거 또는 수영
+</div>
+
+`;
+
+}
+
+else if(b<25){
+
+state="과체중";
+
+advice=`
+<b>👨‍⚕️ 의사의 조언</b><br><br>
+
+현재 BMI는 과체중입니다.
+앞으로는 탄산음료와 야식을 줄이고 하루 섭취 열량을 조금씩 줄이는 것이 좋습니다.
+식사는 천천히 하고 채소를 먼저 드세요.
+매일 40~60분 걷기와 계단 이용을 생활화하세요.
+주 3회 근력운동을 병행하면 체지방 감소에 도움이 됩니다.
+매주 체중을 기록하며 3개월 동안 5% 정도 감량을 목표로 하면 건강에 큰 도움이 됩니다.
+
+<br><br>
+
+<b>🍽 식단</b>
+
+<div class='week'>
+현미밥 반공기<br>
+닭가슴살<br>
+샐러드<br>
+생선구이<br>
+고구마<br>
+과일 소량
+</div>
+
+<b>🏃 운동</b>
+
+<div class='week'>
+매일 1시간 걷기<br>
+근력운동 40분<br>
+스트레칭
+</div>
+
+`;
+
+}
+
+else{
+
+state="비만";
+
+advice=`
+<b>👨‍⚕️ 의사의 조언</b><br><br>
+
+현재 BMI는 비만입니다.
+혈압, 당뇨병, 지방간, 심혈관 질환의 위험이 증가할 수 있으므로 체중 관리가 필요합니다.
+하루 세끼를 규칙적으로 먹고 튀김, 야식, 음주, 당류를 줄이세요.
+매일 최소 1시간 이상 유산소 운동을 하고 주 3회 이상 근력운동을 병행하는 것이 좋습니다.
+체중은 한 달에 2~3kg 정도 천천히 감량하는 것이 안전합니다.
+건강검진을 받아 혈압과 혈당을 확인하고 필요하면 전문의와 상담하여 체계적인 체중관리를 시작하시기 바랍니다.
+
+<br><br>
+
+<b>🍽 식단</b>
+
+<div class='week'>
+현미밥 반공기<br>
+닭가슴살<br>
+샐러드<br>
+채소<br>
+생선<br>
+두부<br>
+과일 소량
+</div>
+
+<b>🏃 운동</b>
+
+<div class='week'>
+빠르게 걷기 60분<br>
+자전거 30분<br>
+근력운동 40분<br>
+스트레칭 20분
+</div>
+
+`;
+
+}
+
+document.getElementById("result").innerHTML=
+"<h2>📊 BMI : "+b.toFixed(2)+"</h2>"+
+"<h2>판정 : "+state+"</h2><hr>"+advice;
+
+}
+
+</script>
+
+</body>
+</html>
